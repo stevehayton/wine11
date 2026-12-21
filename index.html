@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wine11</title>
+<meta name="claude:search" content="Wine11 is a joke emergency line for everyday whining. You type a complaint, a cartoon Wambulance with flashing lights is dispatched, and you get a cheeky incident report with a sarcastic response and a prescribed bottle of wine with a link to buy it. Bright emergency red and white styling with a crying cartoon ambulance.">
+<meta name="description" content="Wine11: for emergencies of the whining kind. Tell us what's wrong, get a sarcastic response and a bottle of wine.">
+<link rel="icon" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#e3122f">
+<meta property="og:title" content="Wine11">
+<meta property="og:description" content="For emergencies of the whining kind.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14080c);--ink:light-dark(#1a1014,#fbeff2);--soft:light-dark(#5b4a50,#cdb7bd);--red:#e3122f;--red-d:#b80d25;--wine:light-dark(#6e1735,#e7809f);--blue:#1f5bff;--panel:light-dark(#fff1f3,#24101a);--line:light-dark(#f2c9d1,#4a2232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0}
+button,textarea,a.btn{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.5px;color:#fff;text-decoration:none}
+.logo i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:#ffd23f}}
+.snd{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.snd:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" aria-label="Wine11 home"><i></i>Wine11</a>
+  <button class="snd" id="snd" aria-pressed="true">Siren on</button>
+</div></header>
+
+<style>
+.hero{background:var(--red);color:#fff;padding:28px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:40px;background:var(--bg);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(40px,7vw,72px);letter-spacing:-1.5px}
+.hero p.lede{font-size:clamp(18px,2.2vw,21px);margin:14px 0 22px;max-width:30em;color:rgba(255,255,255,.92)}
+.call{background:#fff;color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 20px 50px rgba(80,0,15,.35)}
+.call label{display:block;font-weight:800;font-size:16px;margin-bottom:8px;color:#1a1014}
+.call textarea{width:100%;min-height:110px;resize:vertical;border:2px solid #f0c3cb;border-radius:14px;padding:14px;font-size:17px;color:#1a1014;background:#fff8f9}
+.call textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(227,18,47,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.chips button{border:0;background:#ffe4e8;color:#8a0c1f;border-radius:99px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
+.chips button:hover{background:#ffd2d9}
+.go{width:100%;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:900;font-size:20px;padding:16px 20px;cursor:pointer;min-height:56px;transition:all .2s cubic-bezier(.25,0,0,1);box-shadow:0 6px 0 var(--red-d)}
+.go:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--red-d)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
+.go:focus-visible,.chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hint{font-size:14px;color:#8a6a72;margin:10px 2px 0}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.amb{width:min(100%,440px);margin:0 auto;display:block;filter:drop-shadow(0 18px 24px rgba(80,0,15,.35))}
+@media(max-width:859px){.amb{order:-1;width:190px;margin:0}.hero{padding-top:12px}.hero .wrap{gap:14px}.chips button:nth-child(n+5){display:none}.go{font-size:18px}}
+.amb .lr{animation:lr .5s steps(2) infinite}.amb .lb{animation:lb .5s steps(2) infinite}
+@keyframes lr{50%{fill:#ffb3bf}}@keyframes lb{0%{fill:#a9c2ff}50%{fill:var(--blue)}}
+.amb .tear{animation:drip 1.4s ease-in infinite}.amb .tear.b{animation-delay:.7s}
+@keyframes drip{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+.amb .waves{animation:wv 1s ease-out infinite;transform-origin:150px 32px}
+@keyframes wv{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.25)}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Wine11, what's your emergency?</h1>
+    <p class="lede">For emergencies of the whining kind. Tell us what's wrong and we'll dispatch the Wambulance with some brutally honest sympathy and a bottle of wine.</p>
+    <form class="call" id="callForm" autocomplete="off">
+      <label for="complaint">Describe your complaint</label>
+      <textarea id="complaint" maxlength="400" placeholder="My inbox has 412 unread emails and they all say 'just circling back'."></textarea>
+      <div class="chips" id="chips" aria-label="Quick complaints"></div>
+      <button class="go" type="submit">Dispatch the Wambulance</button>
+      <p class="hint">Not a real emergency line. For a real emergency, call 911.</p>
+    </form>
+  </div>
+  <svg class="amb" viewBox="0 0 300 270" role="img" aria-label="A cartoon ambulance with a crying face at the wheel and WAA WAA written across the front">
+    <g class="waves" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9">
+      <path d="M58 22c-8 8-8 20 0 28"/><path d="M44 14c-14 14-14 34 0 46"/>
+      <path d="M242 22c8 8 8 20 0 28"/><path d="M256 14c14 14 14 34 0 46"/>
+    </g>
+    <rect x="72" y="18" width="156" height="30" rx="10" fill="#1a1014"/>
+    <rect class="lr" x="78" y="23" width="70" height="20" rx="6" fill="#e3122f"/>
+    <rect class="lb" x="152" y="23" width="70" height="20" rx="6" fill="#1f5bff"/>
+    <rect x="30" y="46" width="240" height="176" rx="26" fill="#fff" stroke="#1a1014" stroke-width="5"/>
+    <rect x="14" y="84" width="20" height="34" rx="6" fill="#1a1014"/><rect x="266" y="84" width="20" height="34" rx="6" fill="#1a1014"/>
+    <rect x="54" y="62" width="192" height="78" rx="14" fill="#bfe1ff" stroke="#1a1014" stroke-width="4"/>
+    <path d="M70 70l30 0-40 40z" fill="#fff" opacity=".55"/>
+    <circle cx="150" cy="114" r="30" fill="#ffd23f" stroke="#1a1014" stroke-width="3.5"/>
+    <path d="M133 107q5-5 10 0M157 107q5-5 10 0" fill="none" stroke="#1a1014" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="150" cy="127" rx="9" ry="7" fill="#1a1014"/>
+    <path class="tear" d="M134 113q-4 7 0 10q4-3 0-10z" fill="#1f5bff"/>
+    <path class="tear b" d="M166 113q-4 7 0 10q4-3 0-10z" fill="#1f5bff"/>
+    <rect x="30" y="146" width="240" height="10" fill="#e3122f"/>
+    <text x="150" y="187" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="32" fill="#e3122f" letter-spacing="1">WAA WAA</text>
+    <circle cx="62" cy="200" r="13" fill="#ffe58a" stroke="#1a1014" stroke-width="3.5"/>
+    <circle cx="238" cy="200" r="13" fill="#ffe58a" stroke="#1a1014" stroke-width="3.5"/>
+    <rect x="98" y="196" width="104" height="18" rx="6" fill="#1a1014"/>
+    <path d="M112 200v10M126 200v10M140 200v10M154 200v10M168 200v10M182 200v10" stroke="#5b4a50" stroke-width="3"/>
+    <rect x="22" y="216" width="256" height="20" rx="9" fill="#1a1014"/>
+    <rect x="46" y="232" width="40" height="28" rx="7" fill="#1a1014"/><rect x="214" y="232" width="40" height="28" rx="7" fill="#1a1014"/>
+  </svg>
+</div></section>
+
+<style>
+.dispatch{position:fixed;inset:0;z-index:20;background:var(--red);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden;padding:20px;text-align:center}
+.dispatch.on{display:flex}
+.dispatch.on{animation:flash .5s steps(2) infinite}
+@keyframes flash{50%{background:#c40d27}}
+.road{position:relative;width:100%;height:200px}
+.road::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 40px,transparent 40px 80px)}
+.side{position:absolute;bottom:14px;left:-260px;width:240px;animation:drive 2.6s cubic-bezier(.4,.1,.6,.9) forwards}
+@keyframes drive{0%{left:-260px}45%{left:calc(50% - 120px)}60%{left:calc(50% - 120px)}100%{left:110%}}
+.side .lr{animation:lr .4s steps(2) infinite}.side .lb{animation:lb .4s steps(2) infinite}
+.bubble{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#fff;color:var(--red);font-weight:900;font-size:26px;padding:6px 16px;border-radius:14px;opacity:0;animation:pop 2.6s forwards}
+@keyframes pop{0%,35%{opacity:0;transform:translate(-50%,10px)}45%,70%{opacity:1;transform:translate(-50%,0)}85%,100%{opacity:0}}
+.status{font-size:22px;font-weight:800;min-height:1.6em}
+</style>
+<div class="dispatch" id="dispatch" aria-hidden="true">
+  <div class="road">
+    <div class="bubble">Waa waa!</div>
+    <svg class="side" viewBox="0 0 320 150" aria-hidden="true">
+      <rect class="lr" x="210" y="10" width="24" height="14" rx="4" fill="#e3122f"/>
+      <rect class="lb" x="236" y="10" width="24" height="14" rx="4" fill="#1f5bff"/>
+      <rect x="10" y="22" width="200" height="96" rx="12" fill="#fff" stroke="#1a1014" stroke-width="4"/>
+      <path d="M206 22h46q12 0 20 12l26 38q8 10 8 22v14q0 10-10 10H206z" fill="#fff" stroke="#1a1014" stroke-width="4"/>
+      <path d="M218 34h32q6 0 10 6l18 28h-60z" fill="#bfe1ff" stroke="#1a1014" stroke-width="3"/>
+      <rect x="10" y="84" width="296" height="10" fill="#e3122f"/>
+      <text x="110" y="66" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="24" fill="#e3122f" textLength="170" lengthAdjust="spacingAndGlyphs">WAMBULANCE</text>
+      <circle cx="72" cy="120" r="20" fill="#1a1014"/><circle cx="72" cy="120" r="8" fill="#cdb7bd"/>
+      <circle cx="250" cy="120" r="20" fill="#1a1014"/><circle cx="250" cy="120" r="8" fill="#cdb7bd"/>
+    </svg>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+</div>
+
+<style>
+.result{padding:24px 0 56px;display:none}
+.result.on{display:block}
+.report{display:grid;gap:20px}
+@media(min-width:860px){.report{grid-template-columns:1.1fr .9fr;align-items:start}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:22px}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:14px}
+.rhead h2{font-size:clamp(28px,4vw,40px);color:var(--red)}
+.rno{font-weight:600;color:var(--soft);font-size:15px}
+.quote{font-size:18px;border-left:5px solid var(--red);padding:4px 0 4px 14px;margin:0 0 18px;color:var(--soft);font-style:italic;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:16px;font-size:15px}
+.row b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.row span{font-weight:800;font-size:17px}
+.meter{display:flex;gap:6px;margin-top:4px}.meter i{width:34px;height:10px;border-radius:5px;background:var(--line)}.meter i.f{background:var(--red)}
+.notes{font-size:clamp(20px,2.6vw,24px);font-weight:600;line-height:1.35;margin:0 0 12px}
+.treat{margin:0;color:var(--soft)}
+.rx{background:var(--wine);color:#fff;border:0}
+:root[data-theme=dark] .rx,.rx{color:light-dark(#fff,#1a0a10)}
+.rx h3{font-size:15px;font-weight:700;opacity:.85;margin-bottom:12px}
+.bottle{display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:center}
+.bottle svg{width:70px;height:150px}
+.wname{font-size:clamp(24px,3vw,30px);font-weight:900;line-height:1.1;margin:0 0 6px}
+.wmeta{font-size:15px;opacity:.9;margin:0 0 10px}
+.wnote{margin:0;font-size:16px}
+.price{display:inline-block;margin-left:6px;font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:all .2s cubic-bezier(.25,0,0,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.buy{background:#fff;color:#6e1735}
+.alt{background:transparent;border-color:currentColor;color:inherit}
+.again{background:var(--red);color:#fff}
+.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.small{font-size:13px;opacity:.8;margin:14px 0 0}
+.serious h2{color:var(--ink)}
+</style>
+<section class="result" id="result" aria-live="polite"><div class="wrap">
+  <div class="report">
+    <article class="card" id="reportCard">
+      <div class="rhead"><h2 id="rTitle">Incident report</h2><span class="rno" id="rNo"></span></div>
+      <p class="quote" id="rQuote"></p>
+      <div class="row" id="rRow">
+        <div><b>Diagnosis</b><span id="rDx"></span></div>
+        <div><b>Severity</b><span id="rSev"></span><div class="meter" id="rMeter"></div></div>
+        <div><b>Responding unit</b><span>Wambulance 11</span></div>
+      </div>
+      <p class="notes" id="rNotes"></p>
+      <p class="treat" id="rTreat"></p>
+      <div class="acts">
+        <button class="btn again" id="newBtn">File another complaint</button>
+        <button class="btn ghost" id="copyBtn">Copy report</button>
+      </div>
+    </article>
+    <aside class="card rx" id="rxCard">
+      <h3>Prescription</h3>
+      <div class="bottle">
+        <svg viewBox="0 0 70 150" aria-hidden="true"><path id="bShape" d="M27 4h16v34q0 8 8 16q9 9 9 22v62q0 8-8 8H18q-8 0-8-8V76q0-13 9-22q8-8 8-16z" fill="#2a0b16" stroke="#fff" stroke-width="2.5"/><rect x="25" y="2" width="20" height="14" rx="3" id="bCap" fill="#e3122f"/><rect x="14" y="86" width="42" height="40" rx="4" fill="#fff"/><text x="35" y="104" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="10" fill="#e3122f">WINE</text><text x="35" y="118" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="12" fill="#1a1014">11</text></svg>
+        <div>
+          <p class="wname" id="wName"></p>
+          <p class="wmeta" id="wMeta"></p>
+          <p class="wnote" id="wNote"></p>
+        </div>
+      </div>
+      <div class="acts">
+        <a class="btn buy" id="buyBtn" href="#" target="_blank" rel="noopener">Buy this bottle</a>
+        <button class="btn alt" id="swapBtn">Different bottle</button>
+      </div>
+      <p class="small">Links open a search on Wine.com. Must be 21 or over to buy. Please drink responsibly, and never drink and drive.</p>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.how{background:var(--panel);padding:44px 0}
+.how h2{font-size:clamp(28px,4vw,40px);margin-bottom:20px}
+.steps{display:grid;gap:16px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{background:var(--bg);border-radius:18px;padding:20px;border:2px solid var(--line)}
+.step b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;margin-bottom:10px}
+.step h3{font-size:21px;margin-bottom:6px}.step p{margin:0;color:var(--soft)}
+footer{background:#1a1014;color:#f3dde3;padding:28px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:#fff}
+</style>
+<section class="how"><div class="wrap">
+  <h2>How Wine11 works</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>You whine</h3><p>Type out whatever is ruining your day. Big or small, we've heard worse.</p></div>
+    <div class="step"><b>2</b><h3>We dispatch</h3><p>The Wambulance arrives, lights flashing, with a professional assessment of how much you're whining.</p></div>
+    <div class="step"><b>3</b><h3>You uncork</h3><p>Get a prescription for a real bottle of wine, matched to how bad your day is, with a link to buy it.</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <span>Wine11. An idea by Vignatha.</span>
+  <span>Not a real emergency service. Real emergency? Call 911. 21+ only.</span>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+const WINES = [
+  // tier 1: everyday
+  {n:"Kim Crawford Sauvignon Blanc",k:"White",r:"Marlborough, New Zealand",t:1,note:"Zesty, bright and frankly more cheerful than you are right now."},
+  {n:"Oyster Bay Sauvignon Blanc",k:"White",r:"Marlborough, New Zealand",t:1,note:"Crisp enough to cut straight through the whining."},
+  {n:"La Marca Prosecco",k:"Sparkling",r:"Veneto, Italy",t:1,note:"Bubbles. Because your mood is currently flat."},
+  {n:"Mionetto Prosecco Brut",k:"Sparkling",r:"Veneto, Italy",t:1,note:"Light, fizzy and absolutely not interested in your problems."},
+  {n:"Josh Cellars Cabernet Sauvignon",k:"Red",r:"California",t:1,note:"Bold and dependable, unlike whoever did this to you."},
+  {n:"19 Crimes Cabernet Sauvignon",k:"Red",r:"Australia",t:1,note:"Appropriately named, given what you were thinking about doing."},
+  {n:"Apothic Red",k:"Red",r:"California",t:1,note:"Dark, smooth and brooding. Very on brand for you today."},
+  {n:"Kendall-Jackson Vintner's Reserve Chardonnay",k:"White",r:"California",t:1,note:"Buttery comfort in a bottle. Basically a hug that pours."},
+  {n:"Bread & Butter Chardonnay",k:"White",r:"California",t:1,note:"Named after comfort food, which is exactly the energy you need."},
+  {n:"Alamos Malbec",k:"Red",r:"Mendoza, Argentina",t:1,note:"Big, plummy and grown at altitude, far above your problems."},
+  {n:"Chateau Ste. Michelle Riesling",k:"White",r:"Washington",t:1,note:"A touch sweet, which is more than can be said for you right now."},
+  {n:"Louis Jadot Beaujolais-Villages",k:"Red",r:"Burgundy, France",t:1,note:"Light and fruity. Takes itself far less seriously than you do."},
+  {n:"Marques de Caceres Rioja Crianza",k:"Red",r:"Rioja, Spain",t:1,note:"Aged in oak, which is more patience than you've shown today."},
+  {n:"Barefoot Moscato",k:"White",r:"California",t:1,note:"Sweet, cheap and gets the job done. No judgement. Some judgement."},
+  {n:"Freixenet Cordon Negro Brut",k:"Sparkling",r:"Cava, Spain",t:1,note:"Comes in a black bottle, for maximum drama."},
+  {n:"Bogle Petite Sirah",k:"Red",r:"California",t:1,note:"Inky and intense. Much like that complaint."},
+  // tier 2: a proper bottle
+  {n:"Santa Margherita Pinot Grigio",k:"White",r:"Alto Adige, Italy",t:2,note:"Fancy enough to make you forget what you were upset about."},
+  {n:"Whispering Angel Rose",k:"Rosé",r:"Provence, France",t:2,note:"Pink, French and much, much calmer than you."},
+  {n:"Meiomi Pinot Noir",k:"Red",r:"California",t:2,note:"Silky and crowd-pleasing. Even you might crack a smile."},
+  {n:"La Crema Sonoma Coast Pinot Noir",k:"Red",r:"Sonoma Coast, California",t:2,note:"Cool-climate grapes for a hot-headed moment."},
+  {n:"Decoy Cabernet Sauvignon",k:"Red",r:"Sonoma County, California",t:2,note:"A decoy. Like pretending you're fine at work tomorrow."},
+  {n:"Catena Malbec",k:"Red",r:"Mendoza, Argentina",t:2,note:"Rich and velvety. Your complaint was neither."},
+  {n:"Ruffino Riserva Ducale Chianti Classico",k:"Red",r:"Tuscany, Italy",t:2,note:"Fit for a duke. You, briefly, will feel like one."},
+  {n:"Cloudy Bay Sauvignon Blanc",k:"White",r:"Marlborough, New Zealand",t:2,note:"Fresh as a sea breeze and twice as forgiving."},
+  {n:"The Prisoner Red Blend",k:"Red",r:"Napa Valley, California",t:2,note:"Named for how you currently feel. Prison break recommended."},
+  {n:"Rombauer Chardonnay",k:"White",r:"Carneros, California",t:2,note:"Rich, buttery and unapologetically extra. Just like this complaint."},
+  {n:"Justin Cabernet Sauvignon",k:"Red",r:"Paso Robles, California",t:2,note:"Big and juicy, because this called for more than a small glass."},
+  // tier 3: code red
+  {n:"Veuve Clicquot Yellow Label Brut",k:"Champagne",r:"Champagne, France",t:3,note:"Real Champagne. This situation has officially escalated."},
+  {n:"Moet & Chandon Imperial Brut",k:"Champagne",r:"Champagne, France",t:3,note:"Pop it loudly. Make it everyone else's problem."},
+  {n:"Caymus Cabernet Sauvignon",k:"Red",r:"Napa Valley, California",t:3,note:"Lush, plush and seriously indulgent. You've earned it, apparently."},
+  {n:"Duckhorn Merlot",k:"Red",r:"Napa Valley, California",t:3,note:"The Merlot that makes people stop being rude about Merlot."},
+  {n:"Laurent-Perrier Cuvee Rose",k:"Champagne",r:"Champagne, France",t:3,note:"Pink Champagne. For drama of the highest order."},
+  {n:"Silver Oak Alexander Valley Cabernet Sauvignon",k:"Red",r:"Sonoma County, California",t:3,note:"Polished and elegant. Everything this day was not."},
+  {n:"Penfolds Bin 389",k:"Red",r:"South Australia",t:3,note:"Known as Baby Grange. Fitting, given all the crying."},
+  {n:"Dom Perignon",k:"Champagne",r:"Champagne, France",t:3,note:"We've escalated to Dom. Ideally, someone else is paying."}
+];
+
+const CATS = [
+  {id:"work",dx:"Acute workplace grievance",kw:["boss","work","meeting","email","inbox","coworker","co-worker","colleague","office","deadline","client","zoom","teams","slack","manager","reply all","reply-all","powerpoint","spreadsheet","excel","job","presentation","circling back"],
+   say:["We've alerted the authorities. Unfortunately the authorities are also stuck in a meeting that could have been an email.","Our records show you've survived 100% of your worst workdays so far. Impressive. Mildly tiring to hear about, but impressive.","Dispatch has reviewed your complaint and agrees it could have been an email. A tiny violin is warming up as we speak."]},
+  {id:"kids",dx:"Severe small-human exposure",kw:["kid","kids","child","children","toddler","baby","son","daughter","homework","school","nap","tantrum","diaper","nappy","bedtime","teenager","teen"],
+   say:["Paramedics have assessed the child and they're fine. You, however, are showing classic signs of needing a sit down.","We'd send backup, but every responder we have is currently negotiating bedtime.","Small humans: adorable, sticky and deeply ungrateful. Help is on the way. It's for you, not them."]},
+  {id:"partner",dx:"Chronic spouse-related irritation",kw:["husband","wife","partner","spouse","boyfriend","girlfriend","fiance","fiancee","steve","hubby","other half"],
+   say:["We've checked, and no, you can't return them. The receipt expired at the wedding.","Your partner has been notified. They said, and we quote, 'what did I do now?'","Couples therapy is expensive. This bottle is not. You do the maths."]},
+  {id:"chores",dx:"Domestic fatigue",kw:["dishes","laundry","washing","cleaning","clean","vacuum","hoover","cooking","cook","dinner","groceries","chores","tidy","mess","dishwasher","ironing"],
+   say:["Breaking news: the dishes are still there. Investigators believe they will also be there tomorrow.","The laundry does not care about your feelings. That's why we brought wine.","Have you considered simply not doing it? Bold strategy. Pairs nicely with what we're prescribing."]},
+  {id:"weather",dx:"Weather-induced grumpiness",kw:["cold","snow","rain","hot","heat","weather","wind","windy","freezing","ice","icy","storm","humid","grey","gray","dark at"],
+   say:["Dispatch has contacted the sky. The sky has declined to comment.","We're sorry about the weather. Sadly it's outside our jurisdiction. Your glass, however, is not.","Forecasters predict a 100% chance of you complaining about this again tomorrow."]},
+  {id:"traffic",dx:"Road-related rage",kw:["traffic","driving","driver","drivers","car","parking","commute","road","roads","red light","lane","highway","motorway","i-25","c-470","tailgating"],
+   say:["We'd have got here sooner, but there was traffic. Ironic, isn't it?","Science confirms every other driver is worse than you. Well, vibes confirm it. Close enough.","The road rage unit is busy. Please take a deep breath, and save this bottle for when you're safely home."]},
+  {id:"tired",dx:"Acute adulting exhaustion",kw:["tired","sleep","monday","exhausted","insomnia","morning","alarm","early","awake","nap","energy","no sleep"],
+   say:["Diagnosis: severe tiredness, complicated by being an adult. There is no cure, only coping mechanisms.","Have you tried going to bed earlier? Neither have we. Here's plan B.","Your eyelids have filed a separate complaint. Both cases will receive the same treatment."]},
+  {id:"tech",dx:"Technology-induced despair",kw:["wifi","wi-fi","internet","computer","laptop","phone","password","printer","update","app","battery","bluetooth","charger","login","log in","website","router","tv","remote"],
+   say:["Have you tried turning it off and on again? Now try turning yourself off and on again. With this.","IT has been notified. IT has put the kettle on and will be with you in three to five business years.","The Wi-Fi heard your complaint and, out of pure spite, dropped another bar."]},
+  {id:"money",dx:"Wallet trauma",kw:["money","bills","bill","price","prices","expensive","tax","taxes","budget","broke","bank","rent","mortgage","cost","inflation","eggs"],
+   say:["We understand money is tight, which is why we've prescribed something that costs money. Hang on.","The economy has been informed of your feelings. It remains unmoved.","Financial advisors recommend budgeting. Wine advisors recommend this. Guess which one we are."]},
+  {id:"family",dx:"Family-grade frustration",kw:["mom","mum","dad","mother","father","in-laws","in law","mother-in-law","sister","brother","family","relatives","aunt","uncle","cousin","grandma","holidays","christmas","thanksgiving"],
+   say:["Family: can't live with them, can't legally leave them at a rest stop.","Dispatch recommends smiling, nodding and keeping your glass topped up at all times.","Your family loves you very much. That's the whole problem."]},
+  {id:"food",dx:"Snack-based distress",kw:["hungry","diet","food","cake","chocolate","coffee","snack","snacks","sugar","carbs","lunch","breakfast","pizza","takeout","leftovers"],
+   say:["You're not hungry, you're wine-curious. Easy mistake to make.","The diet starts Monday. It has been starting Monday for years. Cheers.","We searched the cupboard and found only one sad cracker. Reinforcements have been sent."]},
+  {id:"body",dx:"Gym-related soreness",kw:["gym","workout","exercise","running","run","steps","sore","legs","yoga","pilates","spin","weights"],
+   say:["Your muscles are sore because they're growing. Or because time is passing. We're not doctors.","Congratulations on exercising. Please stop telling us about it.","Hydration is important. Wine is mostly water. We're not doctors, remember."]},
+  {id:"pets",dx:"Pet-related chaos",kw:["dog","dogs","cat","cats","puppy","kitten","pet","pets","litter","vet","barking","chewed"],
+   say:["The animal has been interviewed and has no regrets.","Pets: tiny chaos agents who don't pay rent. We sympathise. They don't.","Your pet would like to file a counter-complaint about dinner being late."]},
+  {id:"neighbours",dx:"Neighbour-induced fury",kw:["neighbour","neighbor","neighbours","neighbors","hoa","noise","leaf blower","next door","upstairs"],
+   say:["We've sent your neighbour a strongly worded note. Just kidding. You'll have to do that yourself, passive-aggressively, like everyone else.","Noise complaints are handled by the police. Feelings complaints are handled by us.","Love thy neighbour, they said. They hadn't met yours."]},
+  {id:"shopping",dx:"Retail-related suffering",kw:["amazon","delivery","package","parcel","shipping","return","returns","queue","line","store","shop","shopping","checkout","out of stock"],
+   say:["Your package is 'out for delivery', a phrase that means nothing to anyone, including the delivery driver.","The line moved slower because you were in it. That's not science, just vibes.","We'd recommend online shopping, but we can see that's how we got here."]}
+];
+const GENERAL = {dx:"Unclassified whining",say:[
+  "Dispatch has listened very carefully to your complaint and would like to say: wow. Just wow.",
+  "Your complaint has been filed in our official whine cellar, where it will age poorly.",
+  "A tiny violin has been dispatched to your location. It only knows sad songs.",
+  "Our highly trained responders have assessed the situation and agree: that's rough, buddy.",
+  "The complaints department is closed, but the wine department never sleeps.",
+  "Waa waa. Sorry, that was the siren. Mostly the siren."]};
+const SERIOUS = /(suicid|kill myself|end my life|self.?harm|hurt myself|want to die|overdose|passed away|funeral|cancer|heart attack|chest pain|can'?t breathe|had a stroke|abus(e|ed|ive)|assault|domestic violence|in danger|being hurt|emergency room|\b(mum|mom|dad|mother|father|grandma|grandpa|grandmother|grandfather|nan|wife|husband|partner|son|daughter|brother|sister|friend|baby|dog|cat|aunt|uncle)\s+(has\s+|just\s+)?died)/i;
+const SEV = [null,
+  {label:"Minor sniffle",treat:"Treatment: one glass, then pull yourself together."},
+  {label:"Full whine",treat:"Treatment: one bottle, one blanket and no further questions."},
+  {label:"Code red",treat:"Treatment: the good stuff, a long bath and absolutely no phone calls."}];
+const CHIPS = ["My boss scheduled a 4:55pm meeting","The kids won't go to bed","It's snowing again","The Wi-Fi keeps dropping","Nobody emptied the dishwasher","My package is 'out for delivery'"];
+const EXAMPLES = ["My inbox has 412 unread emails and they all say 'just circling back'.","Someone ate my leftovers. I had plans for those leftovers.","The printer says it's out of cyan. I am printing in black and white.","It's Monday. That's it. That's the complaint."];
+
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const esc = s => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+let state = {complaint:"",cat:null,sev:1,say:"",wine:null,no:"",serious:false};
+let lastWine = null, soundOn = true;
+try{ if(localStorage.getItem("w11-sound")==="off") soundOn=false; }catch(e){}
+
+function classify(text){
+  const t = " "+text.toLowerCase()+" ";
+  let best=null, score=0;
+  for(const c of CATS){
+    let s=0; for(const k of c.kw){ if(new RegExp("\\b"+k.replace(/[-/\\^$*+?.()|[\]{}]/g,"\\$&")+"\\b").test(t)) s++; }
+    if(s>score){score=s;best=c;}
+  }
+  return best;
+}
+function severity(text){
+  let s=1;
+  const letters=text.replace(/[^a-z]/gi,""), caps=text.replace(/[^A-Z]/g,"").length;
+  if(text.length>110) s++;
+  if((text.match(/!/g)||[]).length>=2 || (letters.length>8 && caps/letters.length>.5)) s++;
+  if(/\b(worst|hate|literally|always|never|ruined|disaster|nightmare|unbelievable|ridiculous|furious|seriously|everything)\b/i.test(text)) s++;
+  return Math.min(3,s);
+}
+function chooseWine(tier){
+  const pool = WINES.filter(w=>w.t===tier && w!==lastWine);
+  lastWine = pick(pool); return lastWine;
+}
+function buyUrl(w){ return "https://www.wine.com/search/"+encodeURIComponent(strip(w.n).toLowerCase())+"/0"; }
+
+function render(){
+  const s = state;
+  $("result").classList.add("on");
+  $("reportCard").classList.toggle("serious", s.serious);
+  $("rNo").textContent = "Case #"+s.no;
+  $("rQuote").textContent = "\u201C"+s.complaint+"\u201D";
+  if(s.serious){
+    $("rTitle").textContent = "This one sounds serious";
+    $("rRow").hidden = true;
+    $("rNotes").textContent = "The Wambulance is only a joke, and this doesn't sound like one. If anyone is in danger, please call 911 now. If you're struggling, you can call or text 988 any time to talk to someone.";
+    $("rTreat").textContent = "Take care of yourself. The wine can wait.";
+    $("rxCard").hidden = true;
+    return;
+  }
+  $("rTitle").textContent = "Incident report";
+  $("rRow").hidden = false; $("rxCard").hidden = false;
+  $("rDx").textContent = s.dx;
+  $("rSev").textContent = SEV[s.sev].label;
+  $("rMeter").innerHTML = [1,2,3].map(i=>`<i class="${i<=s.sev?"f":""}"></i>`).join("");
+  $("rNotes").textContent = s.say;
+  $("rTreat").textContent = SEV[s.sev].treat;
+  const w = s.wine;
+  $("wName").textContent = w.n.replace("Rose","Rosé").replace("Moet","Moët").replace("Imperial","Impérial").replace("Cuvee","Cuvée").replace("Perignon","Pérignon").replace("Marques de Caceres","Marqués de Cáceres");
+  $("wMeta").innerHTML = esc(w.k+" \u00B7 "+w.r)+'<span class="price">'+"$".repeat(w.t)+"</span>";
+  $("wNote").textContent = w.note;
+  $("buyBtn").href = buyUrl(w);
+  $("bCap").setAttribute("fill", w.k==="Champagne"||w.k==="Sparkling" ? "#e0b84a" : w.k==="Red" ? "#e3122f" : w.k==="Rosé" ? "#ff8fab" : "#f2f2f2");
+  $("bShape").setAttribute("fill", w.k==="Red" ? "#2a0b16" : w.k==="Rosé" ? "#f6a6b8" : w.k==="White" ? "#c9d98a" : "#1e3b2a");
+}
+
+function siren(){
+  if(!soundOn) return;
+  try{
+    const C = window.AudioContext||window.webkitAudioContext; if(!C) return;
+    const ctx = new C(), o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type="sawtooth"; f.type="lowpass"; f.frequency.value=1400;
+    o.connect(f); f.connect(g); g.connect(ctx.destination);
+    const t=ctx.currentTime; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.12,t+.05);
+    [0,.55,1.1].forEach(d=>{ o.frequency.setValueAtTime(820,t+d); o.frequency.exponentialRampToValueAtTime(430,t+d+.5); });
+    g.gain.setValueAtTime(.12,t+1.55); g.gain.linearRampToValueAtTime(0,t+1.7);
+    o.start(t); o.stop(t+1.75); o.onended=()=>ctx.close();
+  }catch(e){}
+}
+
+function dispatch(text){
+  state.complaint = text;
+  state.no = "WN-"+String(Math.floor(1000+Math.random()*9000));
+  state.serious = SERIOUS.test(text);
+  if(!state.serious){
+    const c = classify(text) || GENERAL;
+    state.dx = c.dx; state.say = pick(c.say); state.sev = severity(text);
+    state.wine = chooseWine(state.sev);
+  }
+  snap();
+  if(state.serious){ render(); $("result").scrollIntoView({behavior:"smooth"}); return; }
+  const d = $("dispatch"), st = $("status");
+  const lines = ["Call received.","Measuring whine levels...","Locating the nearest tiny violin...","Uncorking..."];
+  d.classList.add("on"); d.setAttribute("aria-hidden","false");
+  d.querySelectorAll(".side,.bubble").forEach(el=>{el.style.animation="none";el.offsetHeight;el.style.animation="";});
+  siren();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i=0; st.textContent=lines[0];
+  const iv = setInterval(()=>{ i++; if(i<lines.length) st.textContent=lines[i]; }, reduce?250:650);
+  setTimeout(()=>{ clearInterval(iv); d.classList.remove("on"); d.setAttribute("aria-hidden","true"); render(); $("result").scrollIntoView({behavior:"smooth",block:"start"}); }, reduce?900:2700);
+}
+
+$("chips").innerHTML = CHIPS.map(c=>`<button type="button">${esc(c)}</button>`).join("");
+$("chips").addEventListener("click", e=>{ const b=e.target.closest("button"); if(b){ $("complaint").value=b.textContent; $("complaint").focus(); }});
+$("complaint").placeholder = pick(EXAMPLES);
+
+$("callForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const text = $("complaint").value.trim();
+  if(!text){ const f=$("callForm"); f.classList.remove("shake"); f.offsetHeight; f.classList.add("shake"); $("complaint").placeholder="Even the Wambulance needs something to work with."; $("complaint").focus(); return; }
+  dispatch(text);
+});
+$("swapBtn").addEventListener("click", ()=>{ state.wine = chooseWine(state.sev); snap(); render(); });
+$("newBtn").addEventListener("click", ()=>{ $("complaint").value=""; $("result").classList.remove("on"); state.complaint=""; state.wine=null; snap(); window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("complaint").focus(),400); });
+$("copyBtn").addEventListener("click", async ()=>{
+  const s=state;
+  const txt = s.serious ? "" : `Wine11 incident report, case #${s.no}\nComplaint: "${s.complaint}"\nDiagnosis: ${s.dx}\nSeverity: ${SEV[s.sev].label}\nResponder's notes: ${s.say}\n${SEV[s.sev].treat}\nPrescription: ${$("wName").textContent}`;
+  try{ await navigator.clipboard.writeText(txt); $("copyBtn").textContent="Copied"; }catch(e){ $("copyBtn").textContent="Couldn't copy"; }
+  setTimeout(()=>$("copyBtn").textContent="Copy report",1800);
+});
+function setSound(){ $("snd").textContent = soundOn?"Siren on":"Siren off"; $("snd").setAttribute("aria-pressed",String(soundOn)); }
+$("snd").addEventListener("click", ()=>{ soundOn=!soundOn; setSound(); try{localStorage.setItem("w11-sound",soundOn?"on":"off")}catch(e){} });
+setSound();
+
+function snap(){ window.claude?.hot?.snapshot?.(()=>({...state, wineName: state.wine?.n||null})); }
+function start(d){
+  if(d && d.complaint){
+    state = {...state, ...d, wine: WINES.find(w=>w.n===d.wineName)||null};
+    $("complaint").value = d.complaint;
+    if(state.serious || state.wine) render();
+  }
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
