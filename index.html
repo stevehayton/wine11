@@ -207,10 +207,10 @@ button,textarea,a.btn{font:inherit}
         </div>
       </div>
       <div class="acts">
-        <a class="btn buy" id="buyBtn" href="#" target="_blank" rel="noopener">Buy this bottle</a>
+        <a class="btn buy" id="buyBtn" href="#" target="_blank" rel="noopener">Find it near you</a>
         <button class="btn alt" id="swapBtn">Different bottle</button>
       </div>
-      <p class="small">Links open a search on Wine.com. Must be 21 or over to buy. Please drink responsibly, and never drink and drive.</p>
+      <p class="small">Opens a shopping search with prices from nearby stores and online shops. Must be 21 or over to buy. Please drink responsibly, and never drink and drive.</p>
     </aside>
   </div>
 </div></section>
@@ -232,7 +232,7 @@ footer a{color:#fff}
   <div class="steps">
     <div class="step"><b>1</b><h3>You whine</h3><p>Type out whatever is ruining your day. Big or small, we've heard worse.</p></div>
     <div class="step"><b>2</b><h3>We dispatch</h3><p>The Wambulance arrives, lights flashing, with a professional assessment of how much you're whining.</p></div>
-    <div class="step"><b>3</b><h3>You uncork</h3><p>Get a prescription for a real bottle of wine, matched to how bad your day is, with a link to buy it.</p></div>
+    <div class="step"><b>3</b><h3>You uncork</h3><p>Get a prescription for a real bottle of wine, matched to how bad your day is, with a link to find it near you.</p></div>
   </div>
 </div></section>
 <footer><div class="wrap">
@@ -361,7 +361,7 @@ function chooseWine(tier){
   const pool = WINES.filter(w=>w.t===tier && w!==lastWine);
   lastWine = pick(pool); return lastWine;
 }
-function buyUrl(w){ return "https://www.wine.com/search/"+encodeURIComponent(strip(w.n).toLowerCase())+"/0"; }
+function buyUrl(w){ return "https://www.google.com/search?udm=28&q="+encodeURIComponent(strip(w.n)+" wine"); }
 
 function render(){
   const s = state;
